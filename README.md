@@ -1,50 +1,66 @@
-# Welcome to your Expo app 👋
+# MIPSProject – Getting Started
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 0) Prereqs
 
-## Get started
+- Install Node.js LTS.
+- Install Expo CLI: `npm i -g expo-cli` (optional; `npx` works too).
+- Install Expo Go on your phone (iOS/Android) for quick testing.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 1) Create the project
 
 ```bash
-npm run reset-project
+npx create-expo-app mipsproject
+cd mipsproject
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 2) Install deps
 
-## Learn more
+```bash
+npm i @react-navigation/native @react-navigation/bottom-tabs @react-navigation/native-stack
+npx expo install react-native-screens react-native-safe-area-context react-native-webview expo-av expo-linking
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## 3) Replace files
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Replace your `App.js` with the **App.js** above.
+- (Optional) Replace your `package.json` with the one above.
 
-## Join the community
+## 4) Run it
 
-Join our community of developers creating universal apps.
+```bash
+npm start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Scan the QR with Expo Go, or press `i`/`a` to run iOS/Android.
+
+## 5) Add your content
+
+- **Video**: in `CategoryVideoScreen`, replace `exampleYouTube` with your real YouTube/Vimeo link.
+- **Descriptions & Links**: in `CategoryDetailsScreen`, paste your PDF text and add external links.
+- **More Screens**: duplicate `CategoryMenuScreen`, `CategoryVideoScreen`, and `CategoryDetailsScreen` patterns for new sections.
+
+## 6) Optional: load a PDF in-app
+
+If you want a simple PDF viewer screen, add another Stack screen using `react-native-webview` pointing to a remote PDF URL or a file stored on-device.
+
+```jsx
+function PdfViewerScreen() {
+  return (
+    <View style={{ flex: 1 }}>
+      <WebView
+        style={{ flex: 1 }}
+        source={{ uri: "https://example.com/your.pdf" }}
+      />
+    </View>
+  );
+}
+```
+
+Register it in `HomeStack` and link to it from `HomeScreen`.
+
+## 7) Ship it
+
+- Android: `expo run:android` → Android Studio build.
+- iOS: `expo run:ios` → Xcode build (macOS).
+
+\*/
